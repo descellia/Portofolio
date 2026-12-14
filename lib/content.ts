@@ -71,9 +71,21 @@ export type Experience = {
   summary: string;
   points: string[];
   tags: string[];
+  upcoming?: boolean;
 };
 
 export const experience: Experience[] = [
+  {
+    company: "Apple Developer Academy",
+    role: "Cohort 2027",
+    type: "Upcoming",
+    location: "Jakarta",
+    period: "Mar 2027 – Dec 2027",
+    summary: "Accepted into the 2027 cohort, starting in March 2027.",
+    points: [],
+    tags: [],
+    upcoming: true,
+  },
   {
     company: "AI Rudder",
     role: "LLM & Data Evaluation Intern",

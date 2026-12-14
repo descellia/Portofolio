@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export function Experience() {
-  const [openIdx, setOpenIdx] = useState<number>(0);
+  const [openIdx, setOpenIdx] = useState<number>(Math.max(0, experience.findIndex((j) => !j.upcoming)));
 
   return (
     <section id="experience" className="relative bg-paper py-24 sm:py-32">
@@ -26,7 +26,7 @@ export function Experience() {
                 <li className="relative pb-6 last:pb-0">
                   <span
                     className={`absolute -left-[calc(1.5rem+5px)] top-7 h-[9px] w-[9px] rounded-full border transition-colors sm:-left-[calc(2.5rem+5px)] ${
-                      open ? "border-sea bg-sea" : "border-sand bg-paper"
+                      open ? "border-sea bg-sea" : job.upcoming ? "border-sage bg-mist" : "border-sand bg-paper"
                     }`}
                     aria-hidden="true"
                   />
@@ -66,6 +66,7 @@ export function Experience() {
                         >
                           <div className="px-5 pb-6 sm:px-6">
                             <p className="text-[0.92rem] italic text-muted">{job.summary}</p>
+                            {job.points.length > 0 && (
                             <ul className="mt-4 space-y-2.5">
                               {job.points.map((pt) => (
                                 <li key={pt} className="flex gap-3 text-[0.98rem] leading-relaxed text-ink/85">
@@ -74,6 +75,8 @@ export function Experience() {
                                 </li>
                               ))}
                             </ul>
+                            )}
+                            {job.tags.length > 0 && (
                             <div className="mt-5 flex flex-wrap gap-2">
                               {job.tags.map((t) => (
                                 <span key={t} className="chip !bg-paper">
@@ -81,6 +84,7 @@ export function Experience() {
                                 </span>
                               ))}
                             </div>
+                            )}
                           </div>
                         </motion.div>
                       )}
