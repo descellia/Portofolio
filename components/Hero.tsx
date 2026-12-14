@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import dynamic from "next/dynamic";
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { profile } from "@/lib/content";
 import { Icon, RingBadge, TideLines } from "./Decor";
 
@@ -28,6 +28,24 @@ const useIsWide = () =>
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const wide = useIsWide();
+  const reduced = useReducedMotion();
+
+  // Portrait floats in 3D: the whole stack tilts toward the mouse, layers sit at different depths
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const tiltSpring = { stiffness: 70, damping: 16, mass: 0.6 };
+  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-11, 11]), tiltSpring);
+  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), tiltSpring);
+  useEffect(() => {
+    if (reduced) return;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      mx.set(e.clientX / window.innerWidth - 0.5);
+      my.set(e.clientY / window.innerHeight - 0.5);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduced, mx, my]);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const lineY = useTransform(scrollYProgress, [0, 1], [0, -40]);
@@ -41,7 +59,7 @@ export function Hero() {
 
       {/* 3D ocean surface, farthest layer */}
       {wide && (
-      <motion.div style={{ y: waveY }} className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] [mask-image:linear-gradient(to_bottom,transparent,black_55%)]" aria-hidden="true">
+      <motion.div style={{ y: waveY }} className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] [mask-image:linear-gradient(to_bottom,transparent,black_55%)]" aria-hidden="true">
         <OceanWaves className="h-full w-full" />
       </motion.div>
       )}
@@ -89,16 +107,20 @@ export function Hero() {
         </motion.div>
 
         {/* Portrait */}
-        <div className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
+        <motion.div
+          className="relative mx-auto w-full max-w-[26rem] lg:max-w-none"
+          style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1200, transformStyle: "preserve-3d" }}
+        >
           <motion.div
-            style={{ y: photoY }}
+            style={{ y: photoY, transformStyle: "preserve-3d" }}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.3, ease, delay: 0.2 }}
             className="relative"
           >
-            <div className="arch absolute -inset-3 border border-sand-300" aria-hidden="true" />
-            <div className="arch relative aspect-[4/5] overflow-hidden bg-sand-100 shadow-[0_30px_80px_-30px_rgba(36,64,61,0.45)]">
+            <div className="arch absolute -inset-3 border border-sand-300" style={{ transform: "translateZ(-45px)" }} aria-hidden="true" />
+            <div className="arch absolute -inset-7 bg-mist/60" style={{ transform: "translateZ(-90px)" }} aria-hidden="true" />
+            <div style={{ transform: "translateZ(10px)" }} className="arch relative aspect-[4/5] overflow-hidden bg-sand-100 shadow-[0_30px_80px_-30px_rgba(36,64,61,0.45)]">
               <Image
                 src={profile.photo}
                 alt="Portrait of Descellia Ng smiling, wearing a beige jacket, on a wooden terrace with plants"
@@ -111,7 +133,7 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <motion.div style={{ y: lineY }} className="pointer-events-none absolute -bottom-8 -left-16 -right-10 h-40 text-paper/90" aria-hidden="true">
+          <motion.div style={{ y: lineY, z: 60 }} className="pointer-events-none absolute -bottom-8 -left-16 -right-10 h-40 text-paper/90" aria-hidden="true">
             <TideLines className="h-full w-full" />
           </motion.div>
 
@@ -119,12 +141,13 @@ export function Hero() {
             initial={{ opacity: 0, rotate: -40 }}
             animate={{ opacity: 1, rotate: 0 }}
             transition={{ duration: 1.4, ease, delay: 0.6 }}
+            style={{ z: 110 }}
             className="absolute -left-6 top-10 hidden h-28 w-28 rounded-full bg-paper/85 p-1 text-sea shadow-sm backdrop-blur sm:block lg:-left-12"
           >
             <RingBadge text="Data · AI · Design · Evaluation · " className="h-full w-full" />
           </motion.div>
 
-        </div>
+        </motion.div>
       </div>
     </section>
   );

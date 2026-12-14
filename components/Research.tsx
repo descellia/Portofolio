@@ -1,6 +1,7 @@
 import { research } from "@/lib/content";
 import { WaveEdge } from "./Decor";
 import { Depth } from "./Depth";
+import { ResearchGraph } from "./ResearchGraph";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -11,7 +12,10 @@ export function Research() {
       <WaveEdge className="-mb-px block h-10 w-full bg-cream text-sea sm:h-16" />
       <div className="watercolor relative py-20 text-paper sm:py-28">
         <div className="container-x">
-          <SectionHeading tone="dark" eyebrow="Research" title={t.title} intro={t.summary} />
+          <div className="relative">
+            <SectionHeading tone="dark" eyebrow="Research" title={t.title} intro={t.summary} />
+            <ResearchGraph />
+          </div>
 
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Depth speed={-0.8}>

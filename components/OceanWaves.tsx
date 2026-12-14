@@ -7,15 +7,24 @@ import {
   Color,
   NormalBlending,
   PerspectiveCamera,
+  Plane,
   Points,
+  Raycaster,
   Scene,
   ShaderMaterial,
+  Vector2,
+  Vector3,
+  Vector4,
   WebGLRenderer,
 } from "three";
+
+const RIPPLES = 8;
 
 const vertexShader = /* glsl */ `
   uniform float uTime;
   uniform float uSize;
+  // xy = ripple centre on the water (x, z), z = start time, w = strength
+  uniform vec4 uRipples[${RIPPLES}];
   varying float vHeight;
   varying float vDepth;
 
@@ -25,6 +34,16 @@ const vertexShader = /* glsl */ `
     float h = sin(p.x * 0.55 + t) * 0.28
             + sin(p.z * 0.8 - t * 1.2) * 0.22
             + sin((p.x + p.z) * 0.35 + t * 0.7) * 0.32;
+    // Rings spreading out from where the cursor touched the water
+    for (int i = 0; i < ${RIPPLES}; i++) {
+      vec4 r = uRipples[i];
+      float age = uTime - r.z;
+      if (r.w <= 0.0 || age < 0.0 || age > 4.0) continue;
+      float d = distance(p.xz, r.xy);
+      float front = age * 3.2;
+      float ring = exp(-pow((d - front) * 1.6, 2.0));
+      h += sin((d - front) * 5.0) * ring * r.w * 0.55 * exp(-age * 0.9) * exp(-d * 0.08);
+    }
     p.y += h;
     vHeight = h;
 
@@ -48,7 +67,7 @@ const fragmentShader = /* glsl */ `
     float soft = smoothstep(0.5, 0.1, d);
     vec3 col = mix(uLow, uHigh, smoothstep(-0.6, 0.6, vHeight));
     float fade = smoothstep(16.0, 4.0, vDepth);
-    gl_FragColor = vec4(col, soft * fade * 0.42);
+    gl_FragColor = vec4(col, soft * fade * (0.5 + clamp(abs(vHeight) * 0.4, 0.0, 0.3)));
   }
 `;
 
@@ -109,7 +128,8 @@ export default function OceanWaves({ className }: { className?: string }) {
       blending: NormalBlending,
       uniforms: {
         uTime: { value: 0 },
-        uSize: { value: (small ? 3.4 : 3.8) * renderer.getPixelRatio() },
+        uSize: { value: (small ? 3.6 : 4.2) * renderer.getPixelRatio() },
+        uRipples: { value: Array.from({ length: RIPPLES }, () => new Vector4(0, 0, -100, 0)) },
         uLow: { value: new Color("#a9c1bb") },
         uHigh: { value: new Color("#3e6763") },
       },
@@ -131,12 +151,44 @@ export default function OceanWaves({ className }: { className?: string }) {
     const ro = new ResizeObserver(resize);
     ro.observe(el);
 
-    // Gentle camera drift toward the pointer
+    // Gentle camera drift toward the pointer, and ripples where the pointer meets the water
     let targetX = 0;
+    const ripples = material.uniforms.uRipples.value as Vector4[];
+    let nextRipple = 0;
+    let lastSpawn = 0;
+    const lastHit = new Vector3(1e3, 0, 1e3);
+    const water = new Plane(new Vector3(0, 1, 0), 0);
+    const ray = new Raycaster();
+    const ndc = new Vector2();
+    const hit = new Vector3();
+    const spawn = (x: number, z: number, strength: number) => {
+      ripples[nextRipple].set(x, z, material.uniforms.uTime.value, strength);
+      nextRipple = (nextRipple + 1) % RIPPLES;
+    };
     const onPointer = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       targetX = (e.clientX / window.innerWidth - 0.5) * 1.2;
+      if (reduced) return;
+      const r = renderer.domElement.getBoundingClientRect();
+      if (e.clientY < r.top - 120 || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) return;
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      if (!ray.ray.intersectPlane(water, hit)) return;
+      const now = performance.now();
+      if (now - lastSpawn < 140 || hit.distanceTo(lastHit) < 0.9) return;
+      lastSpawn = now;
+      lastHit.copy(hit);
+      spawn(hit.x, hit.z, 1);
     };
+    const onClick = (e: PointerEvent) => {
+      if (reduced || e.pointerType !== "mouse") return;
+      const r = renderer.domElement.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom) return;
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      if (ray.ray.intersectPlane(water, hit)) spawn(hit.x, hit.z, 2.2);
+    };
+    window.addEventListener("pointerdown", onClick, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
 
     let raf = 0;
@@ -186,6 +238,7 @@ export default function OceanWaves({ className }: { className?: string }) {
       io.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onClick);
       document.removeEventListener("visibilitychange", onVisibility);
       geometry.dispose();
       material.dispose();
