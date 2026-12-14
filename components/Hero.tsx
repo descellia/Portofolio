@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { profile } from "@/lib/content";
-import { Icon, RingBadge, ShellIcon, TideLines } from "./Decor";
+import { Icon, RingBadge, TideLines } from "./Decor";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,11 +21,7 @@ export function Hero() {
 
       <div className="container-x relative grid items-center gap-14 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pb-28">
         <div className="relative z-10">
-          <motion.div initial={{ opacity: 0, rotate: -20 }} animate={{ opacity: 1, rotate: 0 }} transition={{ duration: 1.2, ease }}>
-            <ShellIcon className="mb-8 h-10 w-10 text-sand" />
-          </motion.div>
-
-          <h1 className="display text-[clamp(4rem,11vw,8.5rem)]">
+          <h1 className="display text-[clamp(3.5rem,9vw,7rem)]">
             <motion.span className="block text-sea" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.1 }}>
               {profile.firstName}
             </motion.span>
@@ -34,13 +30,20 @@ export function Hero() {
             </motion.span>
           </h1>
 
-          <motion.p className="eyebrow mt-8 max-w-md leading-[2]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }}>
-            {profile.tagline}
+          <motion.p className="mt-7 max-w-xl text-[0.98rem] font-medium leading-[1.9] tracking-wide text-sea" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }}>
+            {profile.tagline.split("|").map((part, i) => (
+              <span key={part}>
+                {i > 0 && (
+                  <span className="mx-2.5 text-sand-300" aria-hidden="true">
+                    |
+                  </span>
+                )}
+                {part.trim()}
+              </span>
+            ))}
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.65 }}>
-            <div className="my-7 h-12 w-px bg-sand-300" aria-hidden="true" />
-            <p className="text-[0.74rem] uppercase leading-[2] tracking-[0.28em] text-sand-700">{profile.title}</p>
             <p className="mt-6 max-w-xl text-[1.05rem] leading-[1.85] text-muted">{profile.intro}</p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -89,7 +92,7 @@ export function Hero() {
             transition={{ duration: 1.4, ease, delay: 0.6 }}
             className="absolute -left-6 top-10 hidden h-28 w-28 rounded-full bg-paper/85 p-1 text-sea shadow-sm backdrop-blur sm:block lg:-left-12"
           >
-            <RingBadge text="Data · AI · Design · Evaluation · " className="h-full w-full animate-[spin_40s_linear_infinite] motion-reduce:animate-none" />
+            <RingBadge text="Data · AI · Design · Evaluation · " className="h-full w-full" />
           </motion.div>
 
           <motion.div

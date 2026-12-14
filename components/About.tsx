@@ -1,12 +1,11 @@
 import { about, approach, education } from "@/lib/content";
-import { approachIcons, CoralIcon } from "./Decor";
+import { approachIcons } from "./Decor";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export function About() {
   return (
     <section id="about" className="mist-wash relative overflow-hidden py-24 sm:py-32">
-      <CoralIcon className="pointer-events-none absolute -left-10 bottom-10 hidden h-72 w-72 lg:block text-sand/25" strokeWidth={0.6} />
 
       <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
@@ -14,9 +13,9 @@ export function About() {
             eyebrow="About me"
             title={
               <>
-                Analytical by training,
+                Grounded in data, driven by curiosity,
                 <br />
-                <em className="font-normal text-sand">creative</em> by nature.
+                <em className="font-normal text-sand">guided by creativity.</em>
               </>
             }
           />

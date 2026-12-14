@@ -13,7 +13,6 @@ export function Footer({ home = true }: { home?: boolean }) {
               {profile.firstName} <span className="text-sand-300">{profile.lastName}</span>
             </span>
           </a>
-          <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-mist/70">{profile.shortTitle}. Based in {profile.location}.</p>
         </div>
         <nav aria-label="Footer">
           <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-[0.85rem]">
@@ -47,7 +46,7 @@ export function Footer({ home = true }: { home?: boolean }) {
       </div>
       <div className="border-t border-mist/10">
         <p className="container-x py-5 text-[0.75rem] tracking-wide text-mist/55">
-          © {year} {profile.name}. Designed and built with Next.js.
+          © {year} {profile.name}.
         </p>
       </div>
     </footer>

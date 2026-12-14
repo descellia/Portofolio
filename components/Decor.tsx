@@ -2,16 +2,24 @@
 
 type P = { className?: string; strokeWidth?: number };
 
-export function ShellIcon({ className, strokeWidth = 1.2 }: P) {
+function ShellPaths() {
   const ribs = [-62, -44, -26, -9, 9, 26, 44, 62];
   return (
-    <svg viewBox="0 0 64 56" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" aria-hidden="true">
+    <>
       <path d="M32 50 C14 48 4 34 6 22 C8 10 20 4 32 4 C44 4 56 10 58 22 C60 34 50 48 32 50 Z" />
       {ribs.map((a) => {
         const r = (a * Math.PI) / 180;
         return <path key={a} d={`M32 50 L${(32 + Math.sin(r) * 27).toFixed(1)} ${(50 - Math.cos(r) * 44).toFixed(1)}`} opacity="0.85" />;
       })}
       <path d="M26 50 Q32 55 38 50" />
+    </>
+  );
+}
+
+export function ShellIcon({ className, strokeWidth = 1.2 }: P) {
+  return (
+    <svg viewBox="0 0 64 56" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" aria-hidden="true">
+      <ShellPaths />
     </svg>
   );
 }
@@ -77,19 +85,26 @@ export function WaveEdge({ className, flip = false }: { className?: string; flip
 }
 
 /** Circular text badge, echoing the stamp in the visual reference. */
+/**
+ * Circular text badge. The text ring rotates; the shell in the centre stays still
+ * and sits fully inside the ring, so the two never overlap.
+ */
 export function RingBadge({ text, className }: { text: string; className?: string }) {
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
       <defs>
-        <path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
+        <path id="ring" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
       </defs>
-      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
-      <text fill="currentColor" fontSize="8.6" letterSpacing="2.6" style={{ fontFamily: "var(--font-sans)", textTransform: "uppercase" }}>
-        <textPath href="#ring">{text}</textPath>
-      </text>
-      <g transform="translate(40 44) scale(0.62)">
-        <ShellIcon className="" strokeWidth={1.6} />
+      <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
+      <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="0.6" opacity="0.25" />
+      <g className="animate-[spin_40s_linear_infinite] [transform-origin:60px_60px] motion-reduce:animate-none">
+        <text fill="currentColor" fontSize="9" letterSpacing="4.3" style={{ fontFamily: "var(--font-sans)", textTransform: "uppercase" }}>
+          <textPath href="#ring">{text}</textPath>
+        </text>
       </g>
+      <svg x="44" y="46" width="32" height="28" viewBox="0 0 64 56" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <ShellPaths />
+      </svg>
     </svg>
   );
 }

@@ -13,8 +13,7 @@ export const profile = {
   firstName: "Descellia",
   lastName: "Ng",
   title: "LLM & Data Evaluation · Data Analytics · UI/UX",
-  shortTitle: "Informatics student working on AI evaluation and data",
-  tagline: "Making data and AI hold up under scrutiny",
+  tagline: "AI & Data Enthusiast | Data Analytics | Machine Learning",
   intro:
     "I'm an Informatics student at Universitas Multimedia Nusantara who enjoys the moment a messy dataset finally makes sense. My work sits where data, machine learning, and language models meet: building retrieval pipelines, evaluating LLM outputs, and designing interfaces people actually enjoy using.",
   currently: "LLM & Data Evaluation Intern at AI Rudder",

@@ -1,12 +1,11 @@
 import { awards, certifications, organizations } from "@/lib/content";
-import { ShellIcon, SunIcon } from "./Decor";
+import { ShellIcon } from "./Decor";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export function Achievements() {
   return (
     <section id="achievements" className="mist-wash relative overflow-hidden py-24 sm:py-32">
-      <SunIcon className="pointer-events-none absolute -right-16 top-16 h-72 w-72 text-sand/20" strokeWidth={0.5} />
       <div className="container-x relative">
         <SectionHeading eyebrow="Achievements" title="Awards, certifications & leadership" />
 
