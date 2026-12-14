@@ -15,7 +15,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="Experience"
           title="Where I've been working"
-          intro="Two concurrent internships in AI evaluation and data, built on earlier freelance work in web development."
+          intro="Exploring the intersection of AI, data, and technology through industry experience and independent projects."
         />
 
         <ol className="relative border-l border-sand-300/70 pl-6 sm:pl-10">
