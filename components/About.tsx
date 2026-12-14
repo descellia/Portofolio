@@ -1,5 +1,6 @@
 import { about, approach } from "@/lib/content";
 import { approachIcons } from "./Decor";
+import { Depth } from "./Depth";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -19,6 +20,7 @@ export function About() {
               </>
             }
           />
+          <Depth speed={-0.8}>
           <Reveal delay={0.1}>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-sand-100 bg-sand-100">
               {about.facts.map((f, i) => (
@@ -29,6 +31,7 @@ export function About() {
               ))}
             </dl>
           </Reveal>
+          </Depth>
         </div>
 
         <div className="lg:pt-24">

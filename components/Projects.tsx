@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { categories, projects, type Category } from "@/lib/projects";
 import { Icon } from "./Decor";
 import { ProjectVisual } from "./ProjectVisual";
+import { TiltCard } from "./TiltCard";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -63,6 +64,7 @@ export function Projects() {
                 transition={{ duration: 0.5, delay: Math.min(i * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link href={`/projects/${p.slug}/`} className="group block focus-visible:outline-offset-8">
+                  <TiltCard>
                   <div className="arch relative aspect-[4/4.4] overflow-hidden border border-sand-100 bg-paper p-2 shadow-[0_20px_50px_-30px_rgba(36,64,61,0.5)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_30px_60px_-28px_rgba(36,64,61,0.55)]">
                     <div className="arch relative h-full w-full overflow-hidden bg-sand-50">
                       <ProjectVisual project={p} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" />
@@ -71,6 +73,7 @@ export function Projects() {
                       <Icon.ArrowUpRight className="h-5 w-5" />
                     </span>
                   </div>
+                  </TiltCard>
                   <div className="mt-5 px-1">
                     <p className="text-[0.68rem] font-medium uppercase tracking-[0.26em] text-sand-700">
                       {p.category}

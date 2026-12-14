@@ -2,25 +2,52 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import dynamic from "next/dynamic";
+import { useRef, useSyncExternalStore } from "react";
 import { profile } from "@/lib/content";
 import { Icon, RingBadge, TideLines } from "./Decor";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+const OceanWaves = dynamic(() => import("./OceanWaves"), { ssr: false });
+
+// The 3D waves only load on wider screens; on phones the portrait covers that area.
+const wideQuery = "(min-width: 768px)";
+const subscribeWide = (cb: () => void) => {
+  const mq = window.matchMedia(wideQuery);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const useIsWide = () =>
+  useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(wideQuery).matches,
+    () => false,
+  );
+
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const wide = useIsWide();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const lineY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 30]);
+  const waveY = useTransform(scrollYProgress, [0, 1], [0, 110]);
 
   return (
     <section ref={ref} id="top" className="paper-grain relative overflow-hidden bg-paper pt-28 sm:pt-32 lg:pt-36">
       {/* sage wash behind the photo */}
       <div className="pointer-events-none absolute -right-40 top-0 h-[120%] w-[70%] rounded-full bg-mist/70 blur-3xl" aria-hidden="true" />
 
+      {/* 3D ocean surface, farthest layer */}
+      {wide && (
+      <motion.div style={{ y: waveY }} className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] [mask-image:linear-gradient(to_bottom,transparent,black_55%)]" aria-hidden="true">
+        <OceanWaves className="h-full w-full" />
+      </motion.div>
+      )}
+
       <div className="container-x relative grid items-center gap-14 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pb-28">
-        <div className="relative z-10">
+        <motion.div style={{ y: textY }} className="relative z-10">
           <h1 className="display text-[clamp(3.5rem,9vw,7rem)]">
             <motion.span className="block text-sea" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.1 }}>
               {profile.firstName}
@@ -59,7 +86,7 @@ export function Hero() {
               </a>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Portrait */}
         <div className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
