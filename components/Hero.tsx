@@ -101,7 +101,7 @@ export function Hero() {
             <div className="arch relative aspect-[4/5] overflow-hidden bg-sand-100 shadow-[0_30px_80px_-30px_rgba(36,64,61,0.45)]">
               <Image
                 src={profile.photo}
-                alt="Portrait of Descellia Ng smiling, wearing a beige jacket, on a wooden terrace with plants"
+                alt="Portrait of Descellia Ng smiling, wearing a beige jacket, against a soft cream and sage background"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 90vw"
