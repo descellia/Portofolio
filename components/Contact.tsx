@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { profile } from "@/lib/content";
 import { Icon } from "./Decor";
@@ -115,9 +114,6 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1} className="relative">
-          <div className="arch pointer-events-none absolute -right-3 -top-16 hidden h-40 w-32 overflow-hidden border-4 border-paper shadow-lg lg:block" aria-hidden="true">
-            <Image src={profile.photo} alt="" fill sizes="128px" className="object-cover object-[50%_25%]" />
-          </div>
           <form onSubmit={onSubmit} noValidate className="rounded-[2rem] border border-sand-100 bg-paper/90 p-6 shadow-[0_30px_70px_-40px_rgba(36,64,61,0.5)] sm:p-9">
             <h3 className="font-serif text-3xl text-sea">Send a message</h3>
             <p className="mt-1 text-[0.88rem] text-muted">{FORMSPREE_ID ? "I'll reply by email." : "This opens your email app with the message ready."}</p>
