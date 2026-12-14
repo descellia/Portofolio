@@ -1,4 +1,4 @@
-import { about, approach, education } from "@/lib/content";
+import { about, approach } from "@/lib/content";
 import { approachIcons } from "./Decor";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -21,8 +21,8 @@ export function About() {
           />
           <Reveal delay={0.1}>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-sand-100 bg-sand-100">
-              {about.facts.map((f) => (
-                <div key={f.label} className="bg-paper/90 p-5">
+              {about.facts.map((f, i) => (
+                <div key={f.label} className={`bg-paper/90 p-5 ${i === 0 ? "col-span-2" : ""}`}>
                   <dt className="text-[0.68rem] uppercase tracking-[0.24em] text-sand-700">{f.label}</dt>
                   <dd className="mt-2 font-serif text-xl text-sea">{f.value}</dd>
                 </div>
@@ -37,18 +37,6 @@ export function About() {
               <p className={`leading-[1.9] text-muted ${i === 0 ? "font-serif text-[1.55rem] leading-[1.55] text-ink" : "mt-6 text-[1.02rem]"}`}>{p}</p>
             </Reveal>
           ))}
-          <Reveal delay={0.25}>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {about.focus.map((f) => (
-                <span key={f} className="chip">
-                  {f}
-                </span>
-              ))}
-            </div>
-            <p className="mt-8 text-sm text-muted">
-              <span className="text-sea">{education.degree}</span> · {education.school} · {education.period}
-            </p>
-          </Reveal>
         </div>
       </div>
 

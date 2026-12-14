@@ -4,7 +4,6 @@ import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { Motto } from "@/components/Motto";
 import { Navbar } from "@/components/Navbar";
 import { Projects } from "@/components/Projects";
 import { Research } from "@/components/Research";
@@ -23,7 +22,6 @@ export default function Home() {
         <Projects />
         <Research />
         <Skills />
-        <Motto />
         <Achievements />
         <Contact />
       </main>

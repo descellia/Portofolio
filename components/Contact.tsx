@@ -71,9 +71,9 @@ export function Contact() {
             Contact
           </p>
           <h2 className="display mt-5 text-[clamp(2.6rem,5.5vw,4.2rem)] text-sea">
-            Let&apos;s create
+            Let&apos;s connect
             <br />
-            something <em className="font-normal text-sand">meaningful</em>
+            and <em className="font-normal text-sand">exchange ideas.</em>
           </h2>
           <p className="mt-6 max-w-md text-[1.02rem] leading-[1.85] text-muted">
             I&apos;m happy to talk about AI, data, research ideas, or a good dashboard, whether it&apos;s an internship, a collaboration, or just to say hi.

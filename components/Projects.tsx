@@ -74,7 +74,6 @@ export function Projects() {
                   <div className="mt-5 px-1">
                     <p className="text-[0.68rem] font-medium uppercase tracking-[0.26em] text-sand-700">
                       {p.category}
-                      {p.year ? ` · ${p.year}` : ""}
                     </p>
                     <h3 className="mt-2 font-serif text-[1.65rem] leading-tight text-sea transition-colors group-hover:text-sea-800">{p.title}</h3>
                     <p className="mt-2 line-clamp-2 text-[0.94rem] leading-relaxed text-muted">{p.summary}</p>

@@ -31,14 +31,16 @@ export function Hero() {
           </h1>
 
           <motion.p className="mt-7 max-w-xl text-[0.98rem] font-medium leading-[1.9] tracking-wide text-sea" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }}>
-            {profile.tagline.split("|").map((part, i) => (
+            {profile.tagline.split("|").map((part, i, all) => (
               <span key={part}>
-                {i > 0 && (
-                  <span className="mx-2.5 text-sand-300" aria-hidden="true">
-                    |
-                  </span>
+                <span className="whitespace-nowrap">{part.trim()}</span>
+                {i < all.length - 1 && (
+                  <>
+                    <span className="mx-2.5 text-sand-300" aria-hidden="true">
+                      |
+                    </span>{" "}
+                  </>
                 )}
-                {part.trim()}
               </span>
             ))}
           </motion.p>

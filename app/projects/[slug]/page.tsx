@@ -56,7 +56,6 @@ export default async function ProjectPage({ params }: Params) {
               <Reveal>
                 <p className="eyebrow">
                   {p.category}
-                  {p.year ? ` · ${p.year}` : ""}
                 </p>
                 <h1 className="display mt-5 text-[clamp(2.8rem,7vw,5.4rem)] text-sea">{p.title}</h1>
                 <p className="mt-4 font-serif text-2xl italic text-sand-700">{p.subtitle}</p>

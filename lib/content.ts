@@ -12,10 +12,9 @@ export const profile = {
   name: "Descellia Ng",
   firstName: "Descellia",
   lastName: "Ng",
-  title: "LLM & Data Evaluation · Data Analytics · UI/UX",
   tagline: "AI & Data Enthusiast | Data Analytics | Machine Learning",
   intro:
-    "I'm an Informatics student at Universitas Multimedia Nusantara who enjoys the moment a messy dataset finally makes sense. My work sits where data, machine learning, and language models meet: building retrieval pipelines, evaluating LLM outputs, and designing interfaces people actually enjoy using.",
+    "Driven by curiosity and a passion for technology, I'm an Informatics student at Universitas Multimedia Nusantara exploring the intersection of data, artificial intelligence, and user experience. From developing intelligent retrieval systems to evaluating language models and designing digital products, I enjoy building solutions that bridge technical innovation with real-world needs.",
   currently: "LLM & Data Evaluation Intern at AI Rudder",
   location: "South Tangerang, Indonesia",
   email: "descelliiaa@gmail.com",
@@ -27,17 +26,14 @@ export const profile = {
 
 export const about = {
   paragraphs: [
-    "I'm a Computer Science student with a strong foundation in data analytics and a growing focus on artificial intelligence. Through internships and academic projects I've worked on LLM evaluation, Retrieval-Augmented Generation, graph-based machine learning, and data pipelines, alongside software engineering and UI/UX design.",
-    "I like approaching problems from both an analytical and a creative angle: combining data insights, AI, and user needs into solutions that are well structured and pleasant to use. I'm especially curious about how we can tell when a model is right for the right reasons.",
+    "Through internships and academic projects I've worked on LLM evaluation, Retrieval-Augmented Generation, graph-based machine learning, and data pipelines, alongside software engineering and UI/UX design.",
     "Leading teams and organizing campus events taught me how to communicate, coordinate, and keep projects moving. I want to keep growing at the point where technology, data, design, and execution meet.",
   ],
   facts: [
-    { label: "Studying", value: "Informatics, UMN" },
+    { label: "Degree", value: "Bachelor of Informatics (Computer Science)" },
     { label: "GPA", value: "3.74 / 4.00" },
-    { label: "Graduation", value: "2027 (expected)" },
-    { label: "Based in", value: "South Tangerang" },
+    { label: "Graduation", value: "August 2027 (expected)" },
   ],
-  focus: ["AI & LLM evaluation", "Machine learning & GNNs", "Data analytics", "Software engineering", "UI/UX design"],
 };
 
 export const approach = [
@@ -150,35 +146,35 @@ export const education = {
 
 export const research = {
   thesis: {
-    status: "Undergraduate thesis · in progress",
+    status: "Undergraduate thesis · Ongoing",
     title: "Population-graph classification of Internet Gaming Disorder risk with GATv2",
     summary:
-      "My thesis asks whether modelling respondents as a population graph helps classify questionnaire-defined Internet Gaming Disorder (IGD) risk, compared with standard tabular models.",
+      "My ongoing thesis explores whether modelling respondents as a population graph helps classify questionnaire-defined Internet Gaming Disorder (IGD) risk, compared with standard tabular models.",
     data: "610 respondents aged 10–52, collected through an online cross-sectional questionnaire in Indonesia.",
     steps: [
       {
         title: "Labels",
-        text: "Risk labels come from IGDS9-SF responses. These items are used only to create labels and are excluded from every model input and from graph construction, to prevent label leakage.",
+        text: "Risk labels are derived from IGDS9-SF responses. These items are used only to create labels and are kept out of every model input and of graph construction, to prevent label leakage.",
       },
       {
         title: "Graph construction",
-        text: "Each respondent is a node. Edges link respondents with similar demographic and gaming-activity profiles using cosine-similarity kNN, while GDT and NEURO indicators serve as node features.",
+        text: "Each respondent becomes a node. Edges will link respondents with similar demographic and gaming-activity profiles using cosine-similarity kNN, with GDT and NEURO indicators as node features.",
       },
       {
         title: "Validation",
-        text: "Repeated stratified cross-validation with identical splits for every model. Graph size k, thresholds, and early stopping are chosen on validation data only, never on test labels.",
+        text: "Repeated stratified cross-validation with identical splits for every model. Graph size k, thresholds, and early stopping will be chosen on validation data only, never on test labels.",
       },
       {
         title: "Comparison",
-        text: "GATv2 is compared with GCN and tabular baselines under the same protocol, with ROC-AUC as the primary metric alongside average precision, recall, specificity, and F1.",
+        text: "GATv2 will be compared with GCN and tabular baselines under the same protocol, with ROC-AUC as the primary metric alongside average precision, recall, specificity, and F1.",
       },
       {
         title: "Interpretation",
-        text: "Attention weights are analysed for stability across runs and read as contextual model weights, not as causal explanations.",
+        text: "Attention weights will be analysed for stability across runs and read as contextual model weights, not as causal explanations.",
       },
     ],
     tools: ["PyTorch Geometric", "GATv2", "GCN", "TabNet", "scikit-learn", "Python"],
-    note: "Results will be added once the experiments are finalised. A negative or mixed result for the graph model is a valid outcome of this study.",
+    note: "The study is still in progress. Results will be shared here once the experiments are complete.",
     implementation:
       "The research is accompanied by Maindo, a companion website that presents the study to a general audience (in development).",
   },
@@ -230,7 +226,7 @@ export const skills = [
     items: ["Figma", "Interaction design", "Prototyping", "Scrum", "Jira", "Git & GitHub", "LaTeX"],
   },
   {
-    group: "Ways of working",
+    group: "Soft skills",
     items: ["Critical thinking", "Problem solving", "Leadership", "Initiative", "Time management", "Responsibility"],
   },
 ];
@@ -285,11 +281,6 @@ export const organizations = [
     highlight: "Ran social campaigns and stakeholder relations for the Informatics orientation.",
   },
 ];
-
-export const motto = {
-  quote: "I'm especially curious about how we can tell when a model is right for the right reasons.",
-  by: "Descellia",
-};
 
 export const navItems = [
   { id: "about", label: "About" },

@@ -35,19 +35,22 @@ export function Research() {
               </div>
             </Reveal>
 
-            <ol className="space-y-px overflow-hidden rounded-3xl border border-paper/15">
-              {t.steps.map((s, i) => (
-                <Reveal key={s.title} delay={0.06 * i}>
-                  <li className="flex gap-5 bg-paper/[0.04] p-6 transition-colors hover:bg-paper/[0.09]">
-                    <span className="font-serif text-3xl leading-none text-sage">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h4 className="text-[0.75rem] font-medium uppercase tracking-[0.22em]">{s.title}</h4>
-                      <p className="mt-2 text-[0.97rem] leading-relaxed text-mist/85">{s.text}</p>
-                    </div>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
+            <div>
+              <h3 className="mb-4 text-[0.7rem] uppercase tracking-[0.24em] text-sage">Research plan</h3>
+              <ol className="space-y-px overflow-hidden rounded-3xl border border-paper/15">
+                {t.steps.map((s, i) => (
+                  <Reveal key={s.title} delay={0.06 * i}>
+                    <li className="flex gap-5 bg-paper/[0.04] p-6 transition-colors hover:bg-paper/[0.09]">
+                      <span className="font-serif text-3xl leading-none text-sage">{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h4 className="text-[0.75rem] font-medium uppercase tracking-[0.22em]">{s.title}</h4>
+                        <p className="mt-2 text-[0.97rem] leading-relaxed text-mist/85">{s.text}</p>
+                      </div>
+                    </li>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
           </div>
 
           <Reveal className="mt-16">
