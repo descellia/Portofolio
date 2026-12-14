@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: Params) {
           </Link>
         </section>
       </main>
-      <Footer home={false} />
+      <Footer />
     </>
   );
 }

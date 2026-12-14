@@ -97,21 +97,6 @@ export function Hero() {
             <RingBadge text="Data · AI · Design · Evaluation · " className="h-full w-full" />
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.9 }}
-            className="absolute -bottom-5 right-2 flex items-center gap-3 rounded-full border border-sand-100 bg-paper/95 py-2.5 pl-3 pr-5 shadow-[0_12px_30px_-12px_rgba(36,64,61,0.35)] backdrop-blur sm:right-6"
-          >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sea" />
-            </span>
-            <span className="text-[0.8rem] text-ink">
-              <span className="text-muted">Currently · </span>
-              {profile.currently}
-            </span>
-          </motion.div>
         </div>
       </div>
     </section>

@@ -15,7 +15,6 @@ export const profile = {
   tagline: "AI & Data Enthusiast | Data Analytics | Machine Learning",
   intro:
     "Driven by curiosity and a passion for technology, I'm an Informatics student at Universitas Multimedia Nusantara exploring the intersection of data, artificial intelligence, and user experience. From developing intelligent retrieval systems to evaluating language models and designing digital products, I enjoy building solutions that bridge technical innovation with real-world needs.",
-  currently: "LLM & Data Evaluation Intern at AI Rudder",
   location: "South Tangerang, Indonesia",
   email: "descelliiaa@gmail.com",
   linkedin: "https://www.linkedin.com/in/descellia/",
@@ -178,18 +177,6 @@ export const research = {
     implementation:
       "The research is accompanied by Maindo, a companion website that presents the study to a general audience (in development).",
   },
-  reports: [
-    {
-      title: "Otomasi Data Enrichment Menggunakan Pipeline Berbasis AI dengan Metode RAG, SBERT, TF-IDF, dan LLM di Kawan Lama Group",
-      context: "Internship report · Career Acceleration Program 2026",
-      slug: "vendor-kbli-rag",
-    },
-    {
-      title: "Otomatisasi Evaluasi Dialog Multi-Turn Menggunakan Pendekatan LLM-as-a-Judge di AI Rudder",
-      context: "Internship report · Career Acceleration Program",
-      slug: "llm-judge-dialogue-qc",
-    },
-  ],
 };
 
 export const skills = [

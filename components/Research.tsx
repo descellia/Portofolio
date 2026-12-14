@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { research } from "@/lib/content";
-import { Icon, WaveEdge } from "./Decor";
+import { WaveEdge } from "./Decor";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -52,25 +51,6 @@ export function Research() {
               </ol>
             </div>
           </div>
-
-          <Reveal className="mt-16">
-            <h3 className="eyebrow !text-sage">Applied research from internships</h3>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {research.reports.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={`/projects/${r.slug}/`}
-                  className="group flex items-start justify-between gap-6 rounded-2xl border border-paper/15 p-6 transition-colors hover:border-paper/40 hover:bg-paper/[0.06]"
-                >
-                  <div>
-                    <p className="text-[0.7rem] uppercase tracking-[0.2em] text-sage">{r.context}</p>
-                    <p className="mt-2 font-serif text-xl italic leading-snug">“{r.title}”</p>
-                  </div>
-                  <Icon.ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-sage transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
-              ))}
-            </div>
-          </Reveal>
         </div>
       </div>
       <WaveEdge className="-mt-px block h-10 w-full bg-paper text-sea sm:h-16" flip />
